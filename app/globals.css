@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 1. Configuración del Tema (Mapeo de Variables) */
+@theme {
+    /* --- Paleta Cybercore (Vinculada a variables) --- */
+    /* Aquí decimos: "La clase bg-cyber-bg usa la variable --cyber-bg" */
+    --color-cyber-bg: var(--cyber-bg);
+    --color-cyber-card: var(--cyber-card);
+    --color-cyber-text: var(--cyber-text);
+    --color-cyber-muted: var(--cyber-muted);
+    --color-cyber-border: var(--cyber-border);
+    --color-cyber-primary: var(--cyber-primary);
+    --color-cyber-accent: var(--cyber-accent);
+
+    /* --- Fuentes --- */
+    --font-sans: var(--font-sans);
+    --font-mono: var(--font-mono);
+
+    /* --- Animaciones --- */
+    --animate-fade-in: fade-in 0.5s ease-out;
+    --animate-scroll: scroll 25s linear infinite;
+
+    @keyframes fade-in {
+        0% {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes scroll {
+        to {
+            transform: translateX(-50%);
+        }
+    }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* 2. Definición de Valores (Variables CSS) */
+@layer base {
+    :root {
+        /* --- MODO CLARO (Light Cybercore) --- */
+        --cyber-bg: #ffffff; /* Blanco puro */
+        --cyber-card: #f8fafc; /* Gris muy claro para tarjetas */
+        --cyber-text: #0f172a; /* Azul oscuro casi negro */
+        --cyber-primary: #2563eb; /* Azul eléctrico */
+        --cyber-accent: #f97316; /* Naranja */
+        --cyber-muted: #64748b; /* Gris azulado */
+        --cyber-border: #e2e8f0; /* Gris borde claro */
+    }
+
+    .dark {
+        /* --- MODO OSCURO (Hacker Terminal) --- */
+        --cyber-bg: #05050a; /* Negro profundo */
+        --cyber-card: #0f172a; /* Azul noche para tarjetas */
+        --cyber-text: #ededed; /* Blanco suave */
+        --cyber-primary: #60a5fa; /* Azul neón */
+        --cyber-accent: #fb923c; /* Naranja brillante */
+        --cyber-muted: #94a3b8; /* Gris medio */
+        --cyber-border: #1e293b; /* Azul grisáceo oscuro */
+    }
+
+    /* Estilos Globales */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--cyber-bg);
+        color: var(--cyber-text);
+        /* Transición suave al cambiar de tema */
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease,
+            border-color 0.3s ease;
+    }
+
+    /* Scrollbar Personalizado (Adaptable al tema) */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background-color: var(--cyber-border); /* Usa la variable del borde */
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--cyber-muted);
+    }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 3. Utilidades Extra */
+@layer utilities {
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-cyber-primary to-cyber-accent;
+    }
 }
