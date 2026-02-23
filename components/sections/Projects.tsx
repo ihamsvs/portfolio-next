@@ -12,6 +12,7 @@ const PROJECTS = [
     title: "LUMENS | AI Travel Planner",
     category: "AI / Web App",
     status: "Production",
+    isAI: true,
     description:
       "Motor de recomendación inteligente que transforma consultas de lenguaje natural en guías de viaje visuales. Utiliza Google Gemini Pro y orquestación de múltiples APIs.",
     stack: [
@@ -96,13 +97,19 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              // AQUÍ ESTÁ LA CLAVE: Volvemos al contenedor tipo "Card" original
               className="group relative bg-cyber-card border border-cyber-border p-6 hover:shadow-[4px_4px_0px_0px_rgba(37,99,235,0.1)] transition-all duration-300 flex flex-col h-full rounded-xl"
             >
               {/* Decoración de esquina */}
               <div className="absolute top-0 right-0 p-3 opacity-50">
                 <Layers size={16} className="text-cyber-border" />
               </div>
+              {project.isAI && (
+                <div className="absolute -top-3 -left-3 z-30">
+                  <span className="bg-gradient-to-r from-cyber-primary to-cyber-accent text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1 border border-white/10 animate-pulse">
+                    ✨ AI POWERED
+                  </span>
+                </div>
+              )}
 
               {/* Meta Header (ID y Status) */}
               <div className="flex justify-between items-center mb-6 font-mono text-xs text-cyber-muted uppercase tracking-wider">

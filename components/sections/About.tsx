@@ -1,14 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Target,
-  Terminal,
-  Briefcase,
-  Cpu,
-  Languages,
-  Code2,
-} from "lucide-react";
+import { Terminal, Briefcase, Cpu, Languages, Code2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const BentoCard = ({
@@ -154,6 +147,55 @@ export function About() {
               </li>
               <li> Til Til: Desarrollo de soluciones locales de transporte</li>
             </ul>
+          </div>
+        </BentoCard>
+        <BentoCard
+          className="md:col-span-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-cyber-primary/30 bg-cyber-primary/5 relative overflow-hidden"
+          delay={0.5}
+        >
+          {/* Brillo de fondo para destacar */}
+          <div className="absolute -right-20 -top-20 w-40 h-40 bg-cyber-primary/10 blur-3xl rounded-full pointer-events-none" />
+
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-5 z-10">
+            {/* Icono */}
+            <div className="w-14 h-14 bg-cyber-bg rounded-xl flex items-center justify-center border border-cyber-border shrink-0 shadow-inner text-2xl">
+              🤖
+            </div>
+
+            {/* Texto */}
+            <div>
+              <div className="flex items-center gap-3 mb-1">
+                <span className="bg-cyber-primary/20 text-cyber-primary text-[10px] font-mono px-2 py-0.5 rounded border border-cyber-primary/20">
+                  CERTIFICADO
+                </span>
+                <h4 className="font-bold text-cyber-text text-lg">
+                  Associate AI Engineer for Developers
+                </h4>
+              </div>
+              <p className="text-xs text-cyber-muted font-mono mb-2">
+                DataCamp • Febrero 2026
+              </p>
+              <p className="text-sm text-cyber-muted max-w-3xl leading-relaxed">
+                Especialización en integración de Inteligencia Artificial en
+                aplicaciones modernas. Manejo de arquitecturas con LLMs,
+                procesamiento de datos con{" "}
+                <strong className="text-cyber-text">Python</strong> y
+                estrategias Serverless para ecosistemas Full Stack.
+              </p>
+            </div>
+          </div>
+
+          {/* Tags de Tecnologías */}
+          <div className="flex flex-wrap gap-2 shrink-0 z-10 mt-2 md:mt-0">
+            <span className="px-2 py-1 bg-cyber-bg border border-cyber-border text-[10px] font-mono text-cyber-primary uppercase rounded-sm">
+              Python
+            </span>
+            <span className="px-2 py-1 bg-cyber-bg border border-cyber-border text-[10px] font-mono text-cyber-primary uppercase rounded-sm">
+              LLMs
+            </span>
+            <span className="px-2 py-1 bg-cyber-bg border border-cyber-border text-[10px] font-mono text-cyber-primary uppercase rounded-sm">
+              AI Architecture
+            </span>
           </div>
         </BentoCard>
       </div>

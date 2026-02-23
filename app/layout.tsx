@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Iham Vivanco Portfolio",
     images: [
       {
-        url: "/og-image.jpg", // Tienes que crear esta imagen (1200x630px)
+        url: "",
         width: 1200,
         height: 630,
         alt: "Iham Vivanco Portfolio Preview",
